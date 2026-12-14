@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://project-kairos.local/schema/campus.schema.json",
+  "title": "Campus model",
+  "description": "A school campus as floors, spaces (rooms, corridors, stairs), doors between spaces, stair links between floors, and site features. Units are metres in a local x-east, y-north frame.",
+  "type": "object",
+  "required": ["schema_version", "id", "name", "fictional", "units", "version", "floors", "spaces", "doors", "stairs"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string" },
+    "id": { "type": "string" },
+    "name": { "type": "string" },
+    "fictional": {
+      "type": "boolean",
+      "description": "True for demo campuses. Real client campuses are false and must never be committed to this repository."
+    },
+    "notice": { "type": "string" },
+    "units": { "const": "m" },
+    "version": { "type": "integer", "minimum": 1 },
+    "floors": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "level", "elevation", "height"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "level": { "type": "integer" },
+          "name": { "type": "string" },
+          "elevation": { "type": "number" },
+          "height": { "type": "number", "exclusiveMinimum": 0 }
+        }
+      }
+    },
+    "spaces": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "number", "name", "type", "floor", "polygon", "capacity"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "number": { "type": ["string", "null"], "description": "Room number as posted at the door." },
+          "name": { "type": "string" },
+          "type": {
+            "enum": ["classroom", "corridor", "stair", "restroom", "admin", "entry", "library", "cafeteria", "gym", "service", "other"]
+          },
+          "floor": { "type": "string" },
+          "polygon": {
+            "type": "array",
+            "minItems": 3,
+            "items": { "$ref": "#/$defs/point" }
+          },
+          "capacity": { "type": ["integer", "null"], "minimum": 0 }
+        }
+      }
+    },
+    "doors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "floor", "between", "position", "width", "kind", "lockable", "exterior"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "floor": { "type": "string" },
+          "between": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": { "type": "string" },
+            "description": "Two space ids, or a space id and \"outside\"."
+          },
+          "position": { "$ref": "#/$defs/point" },
+          "width": { "type": "number", "exclusiveMinimum": 0, "description": "Clear width in metres." },
+          "kind": { "enum": ["single", "pair", "opening"] },
+          "lockable": { "type": "boolean", "description": "Can be locked from inside the space without stepping into the corridor." },
+          "exterior": { "type": "boolean" },
+          "hardware": { "type": "string" }
+        }
+      }
+    },
+    "stairs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "from", "to", "width", "run_length"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "from": { "type": "string" },
+          "to": { "type": "string" },
+          "width": { "type": "number", "exclusiveMinimum": 0 },
+          "run_length": { "type": "number", "exclusiveMinimum": 0, "description": "Walking length along the stair, metres." }
+        }
+      }
+    },
+    "site": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "imagery": {
+          "type": ["object", "null"],
+          "description": "Georeferenced orthophoto supplied by the client, stored outside the repository."
+        },
+        "features": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "type", "polygon"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string" },
+              "type": { "enum": ["building", "parking", "bus_loop", "field", "fence", "gate", "pickup", "other"] },
+              "polygon": { "type": "array", "minItems": 3, "items": { "$ref": "#/$defs/point" } }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "point": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": { "type": "number" }
+    }
+  }
+}

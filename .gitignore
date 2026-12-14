@@ -1,0 +1,15 @@
+# Xcode
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+# Python
+__pycache__/
+*.pyc
+# Scans and plans of real buildings never go in this repo
+*.lidarscan/
+*.lidarscan.zip
+*.campus.json
+scans/
+private/
+.DS_Store

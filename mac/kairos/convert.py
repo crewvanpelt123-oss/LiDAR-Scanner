@@ -245,10 +245,7 @@ def resolve_overlaps(spaces: list[Space], res: Result) -> list[dict]:
             a, b = spaces[i], spaces[j]
             if a.floor != b.floor:
                 continue
-            ra, rb = g.bbox(a.poly), g.bbox(b.poly)
-            ox = min(ra[2], rb[2]) - max(ra[0], rb[0])
-            oy = min(ra[3], rb[3]) - max(ra[1], rb[1])
-            if ox <= 0 or oy <= 0 or ox * oy < MIN_OVERLAP_AREA:
+            if g.overlap_area(a.poly, b.poly) < MIN_OVERLAP_AREA:
                 continue
             if not (g.is_rectangle(a.poly) and g.is_rectangle(b.poly)):
                 res.problems.append(f"{a.label} and {b.label} overlap. Fix their outlines in the editor.")

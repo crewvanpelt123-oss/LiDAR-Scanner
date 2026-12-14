@@ -22,8 +22,8 @@ You need:
 
 1. Go to the LiDAR-Scanner repository on GitHub (signed in as yourself).
 2. Click the green **Code** button, then **Download ZIP**.
-3. Double-click the zip in Downloads to unzip it, and drag the **LiDAR-Scanner-main** folder to
-   your Desktop.
+3. Double-click the zip in Downloads to unzip it, drag the folder to your Desktop, and rename it
+   **LiDAR-Scanner** (GitHub names it LiDAR-Scanner-main).
 
 ## 3. Get the iPhone ready (once)
 
@@ -37,7 +37,7 @@ You need:
 
 ## 4. Put the app on the iPhone
 
-1. On the Mac, open **Desktop > LiDAR-Scanner-main > ios** and double-click
+1. On the Mac, open **Desktop > LiDAR-Scanner > ios** and double-click
    **LiDARScanner.xcodeproj**. Xcode opens.
 2. In the left sidebar, click the blue **LiDARScanner** icon at the very top.
 3. In the middle, under **TARGETS**, click **LiDARScanner**, then click the **Signing & Capabilities** tab.
@@ -88,13 +88,14 @@ On the iPhone:
 On the Mac, open **Terminal** (press Command-Space, type Terminal, press Return) and run:
 
 ```sh
-cd ~/Desktop/LiDAR-Scanner-main/mac
+cd ~/Desktop/LiDAR-Scanner/mac
 python3 convert.py ~/Downloads/Test-House.lidarscan.zip
 ```
 
 Use your zip's real name. Tip: type `python3 convert.py ` (with a space), then drag the zip from
 Finder into the Terminal window to fill in its name.
 
+Pick the `.campus.json` file when importing, not the folder your Mac unzipped next to it.
 It writes a `.campus.json` next to the zip and lists anything still to fix. Open Kairos as usual
 (`python3 tools/run_simulations.py` or `python3 tools/serve_viewer.py`), go to **Edit plan**, and
 click **Import campus JSON**.

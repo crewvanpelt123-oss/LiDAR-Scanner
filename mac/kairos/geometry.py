@@ -236,3 +236,26 @@ def bbox(poly: list[Point]) -> tuple[float, float, float, float]:
 
 def rect(x0: float, y0: float, x1: float, y1: float) -> list[Point]:
     return [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+
+
+def overlap_area(a: list[Point], b: list[Point], step: float = 0.1) -> float:
+    """Area two outlines share, estimated on a grid (good to about step*perimeter).
+
+    Works for any shape, so an L-shaped room next to a closet is not mistaken for an
+    overlap just because their bounding boxes cross.
+    """
+    ax0, ay0, ax1, ay1 = bbox(a)
+    bx0, by0, bx1, by1 = bbox(b)
+    x0, y0, x1, y1 = max(ax0, bx0), max(ay0, by0), min(ax1, bx1), min(ay1, by1)
+    if x1 <= x0 or y1 <= y0:
+        return 0.0
+    count = 0
+    y = y0 + step / 2
+    while y < y1:
+        x = x0 + step / 2
+        while x < x1:
+            if point_in_polygon((x, y), a) and point_in_polygon((x, y), b):
+                count += 1
+            x += step
+        y += step
+    return count * step * step

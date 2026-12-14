@@ -60,6 +60,13 @@ class ConvertTest(unittest.TestCase):
         res = convert(building, rooms)
         self.assertTrue(any("other side has not been scanned" in p for p in res.problems))
 
+    def test_l_shaped_room_next_to_closet_is_not_an_overlap(self):
+        from kairos import geometry as g
+        kitchen = [(0, 0), (6, 0), (6, 3), (3, 3), (3, 6), (0, 6)]   # L shape
+        pantry = [(3.2, 3.2), (5.8, 3.2), (5.8, 5.8), (3.2, 5.8)]    # sits in the L's notch
+        self.assertLess(g.overlap_area(kitchen, pantry), 0.05)
+        self.assertAlmostEqual(g.overlap_area(kitchen, [(5, 0), (8, 0), (8, 2), (5, 2)]), 2.0, delta=0.1)
+
 
 if __name__ == "__main__":
     unittest.main()
